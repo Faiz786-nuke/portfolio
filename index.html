@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faishal Imtiaz, software development intern candidate</title>
+<meta name="description" content="Third-year Computer Science (Data Science) student at Jamia Millia Islamia, New Delhi. Two internships in electronics manufacturing, four projects. Looking for a software development internship.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#141216" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A171D" media="(prefers-color-scheme: dark)">
+
+<!-- If the site isn't published at https://faishal-imtiaz.vercel.app/, change the two addresses below. -->
+<meta property="og:url" content="https://faishal-imtiaz.vercel.app/">
+<meta property="og:image" content="https://faishal-imtiaz.vercel.app/assets/img/preview.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faishal Imtiaz">
+<meta property="og:description" content="Third-year Computer Science student looking for a software development internship. Two internships, four projects.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faishal Imtiaz, looking for a software development internship, beside a green circuit board with projects printed on its chips.">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>
+  // Runs before the page draws, so the right theme and motion setting are there from the start
+  (() => {
+    let saved = {};
+    try { saved = { theme: localStorage.getItem("theme"), motion: localStorage.getItem("motion") }; } catch {}
+    const root = document.documentElement;
+    root.dataset.theme = saved.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const motion = saved.motion ? saved.motion === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    root.classList.toggle("motion", motion);
+  })();
+</script>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<noscript><style>.lens { display: none; } .bar-switches, .filters, .controls, .units { display: none; }</style></noscript>
+<script src="page.js" defer></script>
+<script src="board.js" defer></script>
+<script src="demos.js" defer></script>
+<script src="line.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="bar">
+  <a class="bar-name" href="#top">Faishal Imtiaz</a>
+  <nav class="bar-links" aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a href="#internships">Internships</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="bar-switches">
+    <button class="switch" type="button" role="switch" data-switch="lights" aria-checked="true"><span class="switch-pad" aria-hidden="true"></span>Lights</button>
+    <button class="switch" type="button" role="switch" data-switch="motion" aria-checked="true"><span class="switch-pad" aria-hidden="true"></span>Motion</button>
+  </div>
+  <span class="bar-progress" aria-hidden="true"></span>
+</header>
+
+<main>
+<section class="hero" id="top" aria-labelledby="name">
+  <div class="hero-text">
+    <h1 id="name"><span class="word">Faishal</span> <span class="word">Imtiaz</span></h1>
+    <p class="lead">I'm a third-year Computer Science (Data Science) student at Jamia Millia Islamia, New Delhi. I'm looking for a software development internship.</p>
+    <div class="actions">
+      <a class="button primary" href="mailto:faishalimtiaz4@gmail.com">Email me</a>
+      <a class="button" href="https://github.com/Faiz786-nuke">GitHub</a>
+      <a class="button" href="https://www.linkedin.com/in/faishal-imtiaz-b1b862202/">LinkedIn</a>
+    </div>
+    <p class="hint">I've done two internships in electronics manufacturing, so here's my work as a circuit board. Pick a part to jump to it<span class="live-only"><span class="mouse-only">, or drag the board to turn it</span>. The lens switches the lights</span>.</p>
+  </div>
+
+  <nav class="board still" aria-label="Projects and internships">
+    <img class="board-still" src="assets/img/board.webp" width="1200" height="1000" alt="" loading="lazy">
+    <div class="parts">
+      <a class="part" id="part-countersign" href="#countersign"><span class="part-name">Countersign</span> <span class="part-note">Fraud review desk</span></a>
+      <a class="part" id="part-relieflink" href="#relieflink"><span class="part-name">ReliefLink</span> <span class="part-note">Disaster relief</span></a>
+      <a class="part" id="part-migration" href="#migration"><span class="part-name">Zero-Downtime Migration</span> <span class="part-note">In progress</span></a>
+      <a class="part" id="part-dashcam" href="#dashcam-tester"><span class="part-name">Dashcam Tester</span> <span class="part-note">240 board checks</span></a>
+      <a class="part" id="part-noviga" href="#noviga"><span class="part-name">Noviga</span> <span class="part-note">Intern, 2026</span></a>
+      <a class="part" id="part-rapidise" href="#rapidise"><span class="part-name">Rapidise</span> <span class="part-note">Intern, 2025</span></a>
+      <button class="lens" type="button" aria-label="Switch the lights"></button>
+    </div>
+  </nav>
+</section>
+
+<div class="story">
+<svg class="rail" aria-hidden="true" focusable="false"></svg>
+<section class="band" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <h2 id="projects-title">Projects</h2>
+
+    <article class="project" id="countersign" aria-labelledby="countersign-title">
+      <div class="project-text">
+        <h3 id="countersign-title">Countersign</h3>
+        <p class="lead">A fraud review desk for payments. Rules and a model flag payments, an analyst works through the queue, and every flag shows its reason.</p>
+        <ul class="decisions">
+          <li><strong>No more <code>eval()</code>.</strong> The prototype ran its rules through it, so a crafted rule could run shell commands. A small rule language that's parsed and type-checked replaced it.</li>
+          <li><strong>The model never blocks anyone.</strong> The data has 11 frauds in 172,926 payments. That's too few to trust a model with a block, so it only orders the queue.</li>
+          <li><strong>Each payer gets a lock.</strong> Without it, a burst of payments arriving together could slip past the burst rule.</li>
+        </ul>
+        <dl class="facts">
+          <div><dt>My part</dt><dd>It was a team project. I did the architecture, system design, tech stack and project management, split up the work, and handled the presentation.</dd></div>
+          <div><dt>Tools</dt><dd>Python, FastAPI, SQLAlchemy, scikit-learn, React, TypeScript, SQLite and PostgreSQL</dd></div>
+          <div><dt>Tests</dt><dd>176 backend, 28 frontend</dd></div>
+          <div><dt>When</dt><dd>Team prototype at the DTU Hackathon 2025, rebuilt in December 2026</dd></div>
+        </dl>
+        <p class="actions"><a class="button" href="https://countersign-eight-gamma.vercel.app/">Countersign live demo</a> <a class="button" href="https://github.com/Faiz786-nuke/Countersign">Countersign on GitHub</a></p>
+      </div>
+      <div class="project-visual">
+      <figure>
+        <a class="shot" href="assets/img/countersign-queue-light.webp" aria-label="Open the Countersign screenshot at full size">
+          <picture>
+            <source media="(max-width: 799px)" srcset="assets/img/countersign-flag-light.webp" width="780" height="710">
+            <img src="assets/img/countersign-queue-light.webp" width="1540" height="960" alt="The Countersign review screen. A payment of 3,000 rupees is marked Needs review because of an unusual browser and payment mode, with buttons to confirm fraud or release the payment." loading="lazy">
+          </picture>
+        </a>
+        <figcaption>The review queue. This payment was flagged for an unusual browser and payment mode, and the bars show how much each reason counted.</figcaption>
+      </figure>
+      <section class="demo" id="burst-demo" aria-labelledby="burst-title">
+        <h4 id="burst-title">Slip a burst past the rule</h4>
+        <p>The burst rule flags a payment over ₹1,000 when it's the payer's 4th or later in an hour. Here, one payer sends six at the same moment.</p>
+        <div class="controls">
+          <button class="switch in-panel" type="button" role="switch" data-lock aria-checked="false"><span class="switch-pad" aria-hidden="true"></span>Lock per payer</button>
+          <button class="button" type="button" data-send>Send six payments</button>
+        </div>
+        <p class="result" role="status" data-status></p>
+        <ol class="payments" data-payments aria-hidden="true"></ol>
+        <p class="note">This is a simplified version that runs in your browser.</p>
+        <noscript><p>This demo needs JavaScript.</p></noscript>
+      </section>
+      </div>
+    </article>
+
+    <article class="project" id="relieflink" aria-labelledby="relieflink-title">
+      <div class="project-text">
+        <h3 id="relieflink-title">ReliefLink</h3>
+        <p class="lead">A disaster relief platform. Donors browse campaigns and give, and people affected fill in a five-step request for help. It's a demo, and payments are simulated.</p>
+        <ul class="decisions">
+          <li><strong>Retrying a checkout can't charge twice.</strong> Each checkout carries an idempotency key, so a repeat gets the first result back.</li>
+          <li><strong>The same screens run with or without a server.</strong> They talk to one shared contract. Behind it is either the real API or a version that lives fully in the browser.</li>
+        </ul>
+        <dl class="facts">
+          <div><dt>My part</dt><dd>This one's my own project.</dd></div>
+          <div><dt>Tools</dt><dd>React, TypeScript, Vite, Tailwind CSS, Fastify, PostgreSQL, Drizzle and Zod</dd></div>
+          <div><dt>When</dt><dd>Started at a Bolt hackathon in 2025, rebuilt in December 2026</dd></div>
+        </dl>
+        <p class="actions"><a class="button" href="https://relieflink-tau.vercel.app/">ReliefLink live demo</a> <a class="button" href="https://github.com/Faiz786-nuke/Relieflink">ReliefLink on GitHub</a></p>
+      </div>
+      <div class="project-visual">
+      <figure>
+        <a class="shot" href="assets/img/relieflink-home.webp" aria-label="Open the ReliefLink screenshot at full size">
+          <picture>
+            <img src="assets/img/relieflink-home.webp" width="1600" height="836" alt="The ReliefLink home page. A banner across the top says: Demo project with sample data. No real payments or aid requests. Below it are buttons to start helping or view campaigns, and a water tank showing how full the relief fund is." loading="lazy">
+          </picture>
+        </a>
+        <figcaption>The home page, with its demo banner. The donation figures are sample data.</figcaption>
+      </figure>
+      <section class="demo" id="pay-demo" aria-labelledby="pay-title">
+        <h4 id="pay-title">Try to get charged twice</h4>
+        <p>Press Pay as many times as you like, the way people do when a page is slow.</p>
+        <div class="controls">
+          <button class="button" type="button" data-pay>Pay $25</button>
+          <button class="button" type="button" data-new>Start a new checkout</button>
+        </div>
+        <p class="result" role="status" data-status></p>
+        <div class="wire" aria-hidden="true">
+          <span class="wire-end">Your browser</span>
+          <span class="wire-track" data-track></span>
+          <span class="wire-end">Server</span>
+        </div>
+        <ul class="answers" data-answers aria-hidden="true"></ul>
+        <p class="note">This is a simplified version. No payment is made.</p>
+        <noscript><p>This demo needs JavaScript.</p></noscript>
+      </section>
+      </div>
+    </article>
+
+    <article class="project" id="migration" aria-labelledby="migration-title">
+      <div class="project-text">
+        <h3 id="migration-title">Zero-Downtime Migration</h3>
+        <p class="status-tag">In progress</p>
+        <p class="lead">A way to move a live payments table to a new design while payments keep coming in. I don't have code to show yet, so this is the plan.</p>
+        <ul class="decisions">
+          <li><strong>Write to both tables.</strong> Each new payment will be saved to the old and new tables in one transaction, so they can't drift apart.</li>
+          <li><strong>Copy in batches that can be killed.</strong> Old rows will be copied a batch at a time with the position saved, so a restart carries on from there.</li>
+          <li><strong>Check, switch, and be able to go back.</strong> Every row will be compared by hash. Then a database flag will switch reads, and flipping it back will undo the switch.</li>
+        </ul>
+        <dl class="facts">
+          <div><dt>My part</dt><dd>All of it. This is a solo project.</dd></div>
+        </dl>
+      </div>
+      <div class="project-visual">
+        <section class="demo" id="migration-demo" aria-labelledby="migration-demo-title">
+          <h4 id="migration-demo-title">How it will work</h4>
+          <div class="controls" role="group" aria-label="Migration steps">
+            <button class="button" type="button" data-step="start">Start copy</button>
+            <button class="button" type="button" data-step="kill">Kill it midway</button>
+            <button class="button" type="button" data-step="resume">Resume</button>
+            <button class="button" type="button" data-step="switch">Switch over</button>
+            <button class="button" type="button" data-step="rollback">Roll back</button>
+          </div>
+          <p class="result" role="status" data-status></p>
+          <div class="tables">
+            <div class="table-side" data-side="old">
+              <h5>Old table</h5>
+              <p class="reads" data-reads></p>
+              <ol class="rows" data-rows aria-hidden="true"></ol>
+              <p class="count" data-count></p>
+            </div>
+            <div class="table-side" data-side="new">
+              <h5>New table</h5>
+              <p class="reads" data-reads></p>
+              <ol class="rows" data-rows aria-hidden="true"></ol>
+              <p class="count" data-count></p>
+            </div>
+          </div>
+          <p class="note">Each box is a payment. A plus sign means it came in after the copy started. This is a simplified version of the plan, and nothing here is a result.</p>
+          <noscript><p>This demo needs JavaScript.</p></noscript>
+        </section>
+      </div>
+    </article>
+
+    <article class="project" id="dashcam-tester" aria-labelledby="dashcam-title">
+      <div class="project-text">
+        <h3 id="dashcam-title">Dashcam Tester</h3>
+        <p class="lead">A board tester that measures 240 parameters: 150 in ICT with the power off, then 90 in FCT with it on. It's only run in simulation so far.</p>
+        <ul class="decisions">
+          <li><strong>ICT has to pass before FCT starts.</strong> ICT (in-circuit test) checks the parts on the board. FCT (functional test) powers it up, and a bad board shouldn't get that far.</li>
+          <li><strong>A killed run keeps its results.</strong> If the program dies midway, every finished check is still saved and the run is marked <code>INTERRUPTED</code>.</li>
+          <li><strong>No reading is never a pass.</strong> If a check gets no valid reading, it's an error, so a dead sensor can't wave a board through.</li>
+        </ul>
+        <dl class="facts">
+          <div><dt>My part</dt><dd>This one's my own project.</dd></div>
+          <div><dt>Tools</dt><dd>Python, Flask, SQLite and pytest</dd></div>
+          <div><dt>Tests</dt><dd>212 automated tests</dd></div>
+          <div><dt>Code</dt><dd>Code on request</dd></div>
+        </dl>
+      </div>
+      <div class="project-visual">
+        <section class="demo" id="tester-demo" aria-labelledby="tester-demo-title">
+          <h4 id="tester-demo-title">Test a board</h4>
+          <fieldset class="units">
+            <legend>Choose a unit</legend>
+            <label><input type="radio" name="unit" value="good" checked> Good unit</label>
+            <label><input type="radio" name="unit" value="resistor"> Wrong resistor</label>
+            <label><input type="radio" name="unit" value="camera"> Blurry camera</label>
+            <label><input type="radio" name="unit" value="power"> Power cut</label>
+          </fieldset>
+          <div class="controls"><button class="button primary" type="button" data-run>Run test</button></div>
+          <p class="result" role="status" data-status></p>
+          <div class="stage">
+            <p class="stage-head"><strong>ICT, 150 checks</strong> <span data-count="ict"></span></p>
+            <div class="cells" data-cells="ict" aria-hidden="true"></div>
+          </div>
+          <div class="stage">
+            <p class="stage-head"><strong>FCT, 90 checks</strong> <span data-count="fct"></span></p>
+            <div class="cells" data-cells="fct" aria-hidden="true"></div>
+          </div>
+          <p class="note">This is a simplified version. The two failed readings are what my simulator gives for those faults, not from a real board.</p>
+          <noscript><p>This demo needs JavaScript.</p></noscript>
+        </section>
+      </div>
+      <div class="parameters">
+        <div>
+          <h4>ICT: 150 parameters</h4>
+          <p>In-circuit test, with the power off. Is every part there, right and soldered properly?</p>
+          <ul>
+            <li>Power rail shorts <b>18</b><span>Each supply to ground, and one supply to another</span></li>
+            <li>Signal shorts <b>20</b><span>Data lines such as USB, camera and SD card</span></li>
+            <li>Continuity <b>24</b><span>Pins and joins that must connect</span></li>
+            <li>Resistors <b>36</b></li>
+            <li>Capacitors <b>24</b></li>
+            <li>Inductors <b>8</b></li>
+            <li>Diodes and transistors <b>20</b></li>
+          </ul>
+        </div>
+        <div>
+          <h4>FCT: 90 parameters</h4>
+          <p>Functional test, with the power on. Does the finished board actually work?</p>
+          <ul>
+            <li>Power rails <b>20</b><span>Level and ripple of ten supplies</span></li>
+            <li>Cameras <b>16</b><span>Front and cabin: frame rate, brightness, sharpness, dead pixels, recording</span></li>
+            <li>LEDs <b>9</b><span>Red, blue and green: on, off and light seen</span></li>
+            <li>Buzzer and speaker <b>6</b><span>Pitch and loudness</span></li>
+            <li>Controller <b>6</b><span>Start-up, diagnostic mode and version</span></li>
+            <li>Identity <b>6</b><span>Serial number, IMEI, SIM and firmware</span></li>
+            <li>SD card <b>5</b><span>Cover, card, write, read and delete</span></li>
+            <li>Network <b>4</b><span>Band, data, signal and ping</span></li>
+            <li>Current and battery <b>4</b><span>Power-on peak, idle and backup battery</span></li>
+            <li>Inputs <b>3</b><span>Ignition on and off, panic button</span></li>
+            <li>Sleep and wake <b>3</b><span>Sleep current and waking up again</span></li>
+            <li>GPS <b>2</b><span>Fix and satellites</span></li>
+            <li>Clocks, sensors and RS485 <b>6</b><span>Clock accuracy, temperature, motion and serial link</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="internships" aria-labelledby="internships-title">
+  <div class="wrap">
+    <h2 id="internships-title">Internships</h2>
+    <article class="job" id="noviga" aria-labelledby="noviga-title">
+      <div>
+        <h3 id="noviga-title">Noviga Automation Pvt. Ltd.</h3>
+        <p class="role">Product Development Intern, MES &amp; Industrial Automation</p>
+        <p class="when">28 May to 28 July 2026</p>
+        <button class="button" type="button" data-certificate="assets/img/certificate-noviga.webp" data-note="I've hidden the signatures, stamps and customer names in this public copy." data-title="Noviga internship certificate" data-alt="Internship certificate from Noviga Automation Private Limited for Faishal Imtiaz, Product Development Intern, MES and Industrial Automation, 28 May 2026 to 28 July 2026. Issued 5 August 2026. The signature, company stamp and customer name are covered.">View certificate</button>
+      </div>
+      <ul>
+        <li>I worked on SUTRA MES and Netra IoT: connecting machines, tracing each unit through production, and showing what the line is doing in real time. An MES (manufacturing execution system) is the software that runs and records a factory line.</li>
+        <li>I supported an MES implementation on a customer's SMT production line, where parts are mounted on circuit boards.</li>
+        <li>I also did technical research, requirement analysis, troubleshooting and documentation.</li>
+      </ul>
+    </article>
+
+    <article class="job" id="rapidise" aria-labelledby="rapidise-title">
+      <div>
+        <h3 id="rapidise-title">Rapidise Technology Pvt. Ltd.</h3>
+        <p class="role">SDE Intern</p>
+        <p class="when">28 May to 28 September 2025</p>
+        <button class="button" type="button" data-certificate="assets/img/certificate-rapidise.webp" data-note="I've hidden the signatures, stamps and customer names in this public copy." data-title="Rapidise internship certificate" data-alt="Internship experience certificate from Rapidise Technology Private Limited for Faishal Imtiaz, SDE Intern, 28 May 2025 to 28 September 2025. Dated 28 September 2025. Both signatures, the company stamp and the customer name are covered.">View certificate</button>
+      </div>
+      <ul>
+        <li>I helped build test-monitoring software for a dashcam project. It captured 240 parameters in real time: 150 ICT and 90 FCT.</li>
+        <li>I worked on First Pass Yield, the share of units that pass first time, and on showing how far readings were from their limits.</li>
+        <li>I helped keep test logs for each unit, so its history can be looked up later.</li>
+      </ul>
+    </article>
+
+    <section class="flow" id="pcb-line" aria-labelledby="pcb-line-title">
+      <div class="flow-head">
+        <div>
+          <h3 id="pcb-line-title">From laser marking to post AOI</h3>
+          <p>I supported an MES on an SMT line at Noviga. This is the usual route a circuit board takes through that kind of line, not a copy of the customer's.</p>
+        </div>
+        <button class="button primary" type="button" data-run-line hidden>Run the line</button>
+      </div>
+      <div class="pcb-stage" aria-hidden="true" hidden></div>
+      <ol class="stops">
+        <li><button type="button" data-stop="1"><span class="stop-pad">1</span><span class="stop-name">Laser marking</span></button><p>A laser burns a code onto the bare board, so the board can be followed through every later step.</p></li>
+        <li><button type="button" data-stop="2"><span class="stop-pad">2</span><span class="stop-name">Paste printing</span></button><p>A blade pushes solder paste through a stencil onto the bare metal pads.</p></li>
+        <li><button type="button" data-stop="3"><span class="stop-pad">3</span><span class="stop-name">SPI</span></button><p>Solder paste inspection. It measures the paste on each pad before any parts go on.</p></li>
+        <li><button type="button" data-stop="4"><span class="stop-pad">4</span><span class="stop-name">Pick and place</span></button><p>A machine picks up tiny parts and sets them into the wet paste.</p></li>
+        <li><button type="button" data-stop="5"><span class="stop-pad">5</span><span class="stop-name">Pre AOI</span></button><p>Automated optical inspection. Cameras look for missing or shifted parts while they're still easy to fix.</p></li>
+        <li><button type="button" data-stop="6"><span class="stop-pad">6</span><span class="stop-name">Reflow</span></button><p>An oven melts the paste, which can pull a slightly crooked part straight. Then it cools and sets.</p></li>
+        <li><button type="button" data-stop="7"><span class="stop-pad">7</span><span class="stop-name">Post AOI</span></button><p>Cameras check the finished solder joints and parts. Boards with a fault get pulled out for repair.</p></li>
+      </ol>
+    </section>
+  </div>
+</section>
+
+<section class="band" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <h2 id="skills-title">Skills</h2>
+    <p class="section-intro">Each tool, and where I used it. Pick a place to see only what I used there.</p>
+    <div class="filters" role="group" aria-label="Show tools used in">
+      <button type="button" data-filter="" aria-pressed="true">Everything</button>
+      <button type="button" data-filter="#countersign" aria-pressed="false">Countersign</button>
+      <button type="button" data-filter="#relieflink" aria-pressed="false">ReliefLink</button>
+      <button type="button" data-filter="#dashcam-tester" aria-pressed="false">Dashcam Tester</button>
+      <button type="button" data-filter="#noviga" aria-pressed="false">Noviga</button>
+      <button type="button" data-filter="#rapidise" aria-pressed="false">Rapidise</button>
+    </div>
+    <div class="skill-groups">
+      <div>
+        <h3>Languages</h3>
+        <dl>
+          <div><dt>Python</dt><dd><a href="#countersign">Countersign</a>, <a href="#dashcam-tester">Dashcam Tester</a></dd></div>
+          <div><dt>TypeScript</dt><dd><a href="#countersign">Countersign</a>, <a href="#relieflink">ReliefLink</a></dd></div>
+          <div><dt>C++</dt><dd>What I practise DSA in</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Frontend</h3>
+        <dl>
+          <div><dt>React</dt><dd><a href="#countersign">Countersign</a>, <a href="#relieflink">ReliefLink</a></dd></div>
+          <div><dt>Vite</dt><dd><a href="#countersign">Countersign</a>, <a href="#relieflink">ReliefLink</a></dd></div>
+          <div><dt>Tailwind CSS</dt><dd><a href="#relieflink">ReliefLink</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Backend</h3>
+        <dl>
+          <div><dt>FastAPI</dt><dd><a href="#countersign">Countersign</a></dd></div>
+          <div><dt>Fastify, Zod</dt><dd><a href="#relieflink">ReliefLink</a></dd></div>
+          <div><dt>Flask</dt><dd><a href="#dashcam-tester">Dashcam Tester</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Data</h3>
+        <dl>
+          <div><dt>PostgreSQL</dt><dd><a href="#countersign">Countersign</a>, <a href="#relieflink">ReliefLink</a></dd></div>
+          <div><dt>SQLite</dt><dd><a href="#countersign">Countersign</a>, <a href="#dashcam-tester">Dashcam Tester</a></dd></div>
+          <div><dt>SQLAlchemy</dt><dd><a href="#countersign">Countersign</a></dd></div>
+          <div><dt>Drizzle</dt><dd><a href="#relieflink">ReliefLink</a></dd></div>
+          <div><dt>scikit-learn</dt><dd><a href="#countersign">Countersign</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Testing</h3>
+        <dl>
+          <div><dt>pytest</dt><dd><a href="#countersign">Countersign</a>, <a href="#dashcam-tester">Dashcam Tester</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Factory software</h3>
+        <dl>
+          <div><dt>SUTRA MES, Netra IoT</dt><dd><a href="#noviga">Noviga internship</a></dd></div>
+          <div><dt>Test monitoring</dt><dd><a href="#rapidise">Rapidise internship</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="education" aria-labelledby="education-title">
+  <div class="wrap">
+    <h2 id="education-title">Education and other roles</h2>
+    <div class="roles">
+      <div>
+        <h3>Jamia Millia Islamia, New Delhi</h3>
+        <p>B.Tech, Computer Science (Data Science). I'm in my third year.</p>
+      </div>
+      <div>
+        <h3>180 Degrees Consulting</h3>
+        <p>Consultant.</p>
+      </div>
+      <div>
+        <h3>Entrepreneurship Cell</h3>
+        <p>I was Research Head of the cell at Jamia Millia Islamia.</p>
+      </div>
+      <div>
+        <h3>Student placement coordinator</h3>
+        <p>At my college, Jamia Millia Islamia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Contact</h2>
+    <p class="lead">If you're hiring software development interns, I'd like to hear from you.</p>
+    <p class="email"><a href="mailto:faishalimtiaz4@gmail.com">faishalimtiaz4@gmail.com</a></p>
+    <div class="actions">
+      <button class="button primary" type="button" data-copy="faishalimtiaz4@gmail.com">Copy email</button>
+      <a class="button" href="https://github.com/Faiz786-nuke">GitHub</a>
+      <a class="button" href="https://www.linkedin.com/in/faishal-imtiaz-b1b862202/">LinkedIn</a>
+    </div>
+    <p class="visually-hidden" role="status" data-copy-status></p>
+  </div>
+</footer>
+
+<dialog class="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-box">
+    <div class="viewer-head">
+      <h2 id="viewer-title">Picture</h2>
+      <button class="button" type="button" data-close>Close</button>
+    </div>
+    <p data-note></p>
+    <img alt="">
+  </div>
+</dialog>
+</body>
+</html>

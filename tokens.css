@@ -1,0 +1,39 @@
+/* Generated from DESIGN.md. Don't edit by hand. Rebuild with:
+   npx -y @google/design.md export --format css-vars DESIGN.md */
+:root {
+  --color-primary: #141216;
+  --color-on-primary: #ffffff;
+  --color-board: #0f7a44;
+  --color-trace: #56b981;
+  --color-tin: #d5d8da;
+  --color-paste: #8b9296;
+  --color-pad: #d4af57;
+  --color-on-pad: #141216;
+  --color-chip: #39353d;
+  --color-on-chip: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f5f3ee;
+  --color-on-surface: #141216;
+  --color-muted: #5f5a63;
+  --color-line: #ddd8cf;
+  --color-error: #b3261e;
+  --color-on-error: #ffffff;
+  --color-dark-primary: #1a171d;
+  --color-dark-surface: #0c0b0d;
+  --color-dark-surface-alt: #171519;
+  --color-dark-on-surface: #f3f0ea;
+  --color-dark-muted: #ada7b0;
+  --color-dark-line: #36313a;
+  --color-dark-link: #e3c777;
+  --color-dark-error: #ffb4ab;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 48px;
+  --spacing-section: 96px;
+  --rounded-sm: 4px;
+  --rounded-md: 8px;
+  --rounded-lg: 24px;
+}
+
