@@ -32,7 +32,7 @@
     wide: {
       width: 12.6, height: 10.7, tilt: -0.5, turn: 0.1,
       chip: [3.35, 1.8], can: [2.75, 1.3], lens: [0, 0.9],
-      spots: { countersign: [-4, 3.3], relieflink: [4, 3.3], migration: [-4, -1.5], dashcam: [4, -1.5], noviga: [-1.75, -4.15], rapidise: [1.75, -4.15] },
+      spots: { dashcam: [-4, 3.3], migration: [4, 3.3], countersign: [-4, -1.5], relieflink: [4, -1.5], noviga: [-1.75, -4.15], rapidise: [1.75, -4.15] },
       tall: [[-5.45, 0.9], [-4.55, 0.9]], coils: [[-3.75, 0.9]],
       small: [[3.75, 0.9, "Python"], [4.75, 0.9, "React"], [5.65, 0.9, "C++"]],
       crystals: [[0, 3.05]], leds: [[-0.75, 3.8], [0, 3.8], [0.75, 3.8]], header: [-4.75, -4.2], usb: [4.6, -5], name: [0, 4.65, 0.44],
@@ -40,7 +40,7 @@
     narrow: {
       width: 7, height: 11.8, tilt: -0.42, turn: 0.045,
       chip: [3.05, 1.7], can: [2.8, 1.3], lens: [0, 1.3],
-      spots: { countersign: [-1.72, 3.95], relieflink: [1.72, 3.95], migration: [-1.72, -1.4], dashcam: [1.72, -1.4], noviga: [-1.72, -4.2], rapidise: [1.72, -4.2] },
+      spots: { dashcam: [-1.72, 3.95], migration: [1.72, 3.95], countersign: [-1.72, -1.4], relieflink: [1.72, -1.4], noviga: [-1.72, -4.2], rapidise: [1.72, -4.2] },
       tall: [[-2.75, 1.75], [-2.75, 0.85]], coils: [[-1.75, 1.3]],
       small: [[1.8, 1.3, ""]], crystals: [[2.75, 1.75]], leds: [[2.75, 1], [2.75, 0.65]], name: [0, -5.45, 0.34],
     },
