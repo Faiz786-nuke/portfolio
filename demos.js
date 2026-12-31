@@ -271,15 +271,19 @@ const REDRAW = (element, name) => {
   const BATCH = 4;
   const BEAT = 450; // milliseconds between steps
 
-  let phase, position, arrived, readsFrom, timer;
+  let phase, position, arrived, share, inUse, timer;
+  const breaker = $("[data-broken]", demo);
+  const isBroken = () => breaker.getAttribute("aria-checked") === "true";
 
   const say = (text) => { status.textContent = text; };
 
   const allowed = {
-    idle: ["start", "kill"],
-    copying: ["kill"],
-    killed: ["resume"],
-    copied: ["start", "kill", "switch"],
+    comparing: ["shift"],
+    shifting: ["rollback"],
+    shifted: ["copy", "rollback"],
+    copying: ["rollback"],
+    copied: ["switch", "rollback"],
+    switching: [],
     switched: ["rollback"],
   };
 
@@ -301,7 +305,7 @@ const REDRAW = (element, name) => {
       if (isNew) continue;
       const empty = i > copied;
       if (name === "new" && !empty && row.classList.contains("empty")) {
-        // This row was just copied, so it flies over from the old table
+        // This row was just copied, so it flies over from the old database
         const from = $("[data-rows]", sides.old).children[i - 1].getBoundingClientRect();
         const to = row.getBoundingClientRect();
         row.style.setProperty("--fx", `${from.left - to.left}px`);
@@ -318,19 +322,20 @@ const REDRAW = (element, name) => {
       const copied = name === "old" ? OLD_ROWS : position;
       const side = sides[name];
       drawRows(name, copied);
-      $("[data-count]", side).textContent = `${copied + arrived} rows`;
-      side.classList.toggle("reading", readsFrom === name);
-      $("[data-reads]", side).textContent = readsFrom === name ? "App reads this" : "Not read";
+      $("[data-count]", side).textContent = `${copied + arrived} orders${inUse === name ? ", in use" : ""}`;
+      side.classList.toggle("reading", inUse === name);
+      $("[data-reads]", side).textContent = `Answers ${name === "new" ? share : 100 - share}% of requests`;
     }
-    tables.classList.toggle("on-new", readsFrom === "new");
+    tables.classList.toggle("on-new", inUse === "new");
     for (const name in buttons) setOff(buttons[name], !allowed[phase].includes(name));
   };
 
   const reset = () => {
-    phase = "idle";
+    phase = "comparing";
     position = 0;
     arrived = 0;
-    readsFrom = "old";
+    share = 0;
+    inUse = "old";
     for (const row of $$(".checked", demo)) row.classList.remove("checked");
   };
 
@@ -347,49 +352,62 @@ const REDRAW = (element, name) => {
   };
 
   const batch = () => { position = Math.min(position + BATCH, OLD_ROWS); };
-  const payment = () => { arrived += 1; };
-  const die = () => {
-    phase = "killed";
-    say(`The copy died after row ${position} of ${OLD_ROWS}, and that position is saved. Payments still go to both tables.`);
+  const order = () => { arrived += 1; };
+  const shiftTo = (percent) => () => {
+    share = percent;
+    say(`The new service answers ${percent}% of requests. Both versions still use the old database.`);
+  };
+  const goBackAlone = () => {
+    phase = "comparing";
+    share = 0;
+    say("Writes failed in the new version, so Ferry went back to the old one by itself. A few users can see an error before it does.");
     REDRAW(demo, "shake");
   };
   const check = () => {
     phase = "copied";
-    say(`Copied and checked. All ${OLD_ROWS + arrived} rows match, so it's safe to switch over.`);
-    // The checker runs down both tables, row by row
+    say(`Copied and checked. All ${OLD_ROWS + arrived} orders match, so the database is ready to switch.`);
+    // The checker runs down both databases, row by row
     for (const row of $$("[data-rows] li", demo)) {
       row.classList.remove("fly", "land");
       REDRAW(row, "checked");
     }
   };
-  const copyRest = () => {
-    const steps = [];
-    for (let at = position; at < OLD_ROWS; at += BATCH) {
-      steps.push(batch);
-      if ((at / BATCH) % 2) steps.push(payment);
-    }
-    return [...steps, check];
-  };
 
   const actions = {
-    start() {
+    shift() {
       reset();
-      play([() => { phase = "copying"; say("Copying old rows in batches. New payments now go to both tables."); }, ...copyRest()]);
+      const start = () => { phase = "shifting"; shiftTo(1)(); };
+      if (isBroken()) return play([start, shiftTo(5), goBackAlone]);
+      play([start, shiftTo(5), shiftTo(25), shiftTo(50), () => { phase = "shifted"; shiftTo(100)(); }]);
     },
-    kill() {
-      if (phase === "copying") return play([die, payment, payment]);
-      reset();
-      play([() => { phase = "copying"; say("Copying old rows in batches."); }, batch, batch, payment, batch, die, payment, payment]);
-    },
-    resume() {
-      const from = position;
-      play([() => { phase = "copying"; say(`Carrying on after row ${from}, not from the start.`); }, ...copyRest()]);
+    copy() {
+      const steps = [];
+      for (let at = 0; at < OLD_ROWS; at += BATCH) {
+        steps.push(batch);
+        if ((at / BATCH) % 2) steps.push(order);
+      }
+      play([() => { phase = "copying"; say("Copying the orders. New ones still go to the old database, and replication brings them over."); }, ...steps, check]);
     },
     switch() {
-      play([() => { phase = "switched"; readsFrom = "new"; say("The flag is flipped, so the app reads the new table. Payments still go to both, which keeps the way back open."); }, payment, payment]);
+      play([
+        () => { phase = "switching"; say("One person asks for the switch, and a second person has to approve it."); },
+        () => say("Approved. Requests wait for a moment while the last changes arrive."),
+        () => { phase = "switched"; inUse = "new"; say("The new database is in use. Changes now flow back to the old one, which keeps the way back open."); },
+        order,
+        order,
+      ]);
     },
     rollback() {
-      play([() => { phase = "copied"; readsFrom = "old"; say("Reads are back on the old table. It has every payment, even the ones made after the switch."); }, payment]);
+      const late = inUse === "new";
+      const total = OLD_ROWS + arrived;
+      play([() => {
+        phase = "comparing";
+        share = 0;
+        inUse = "old";
+        say(late
+          ? `Back on the old service and the old database. It has all ${total} orders, even the ones made after the switch.`
+          : "Back on the old service. It never stopped using its own database, so there's nothing to undo.");
+      }]);
     },
   };
 
@@ -398,7 +416,16 @@ const REDRAW = (element, name) => {
       if (!isOff(buttons[name])) actions[name]();
     });
   }
+  breaker.addEventListener("click", () => {
+    breaker.setAttribute("aria-checked", String(!isBroken()));
+    clearInterval(timer);
+    reset();
+    say(isBroken()
+      ? "Writes will now fail in the new version. Shift traffic to see what Ferry does."
+      : "The new version works again. Shift traffic to start over.");
+    draw();
+  });
   reset();
-  say("24 payments are in the old table and the new one is empty. Start the copy, or kill it midway to see what happens.");
+  say("Everyone still uses the old service. The new one gets copies of reads, and Ferry compares the answers.");
   draw();
 }

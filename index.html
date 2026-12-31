@@ -78,7 +78,7 @@
     <img class="board-still" src="assets/img/board.webp" width="1200" height="1000" alt="" loading="lazy">
     <div class="parts">
       <a class="part" id="part-dashcam" href="#dashcam-tester"><span class="part-name">Dashcam Tester</span> <span class="part-note">240 board checks</span></a>
-      <a class="part" id="part-migration" href="#migration"><span class="part-name">Zero-Downtime Migration</span> <span class="part-note">In progress</span></a>
+      <a class="part" id="part-migration" href="#migration"><span class="part-name">Zero-Downtime Migration</span> <span class="part-note">To Go or Rust</span></a>
       <a class="part" id="part-countersign" href="#countersign"><span class="part-name">Countersign</span> <span class="part-note">Fraud review desk</span></a>
       <a class="part" id="part-relieflink" href="#relieflink"><span class="part-name">ReliefLink</span> <span class="part-note">Disaster relief</span></a>
       <a class="part" id="part-noviga" href="#noviga"><span class="part-name">Noviga</span> <span class="part-note">Intern, 2026</span></a>
@@ -173,43 +173,47 @@
     <article class="project" id="migration" aria-labelledby="migration-title">
       <div class="project-text">
         <h3 id="migration-title">Zero-Downtime Migration</h3>
-        <p class="status-tag">In progress</p>
-        <p class="lead">A way to move a live payments table to a new design while payments keep coming in. I don't have code to show yet, so this is the plan.</p>
+        <p class="lead">A tool called Ferry. It replaces a running Node.js service with a Go or Rust version and moves its PostgreSQL database, while people keep using it. So far it's only moved sample services, nothing in production.</p>
         <ul class="decisions">
-          <li><strong>Write to both tables.</strong> Each new payment will be saved to the old and new tables in one transaction, so they can't drift apart.</li>
-          <li><strong>Copy in batches that can be killed.</strong> Old rows will be copied a batch at a time with the position saved, so a restart carries on from there.</li>
-          <li><strong>Check, switch, and be able to go back.</strong> Every row will be compared by hash. Then a database flag will switch reads, and flipping it back will undo the switch.</li>
+          <li><strong>It goes back by itself.</strong> Traffic moves over in steps: 1, 5, 25, 50, then 100%. The first rule went back when over 1% of requests failed, so one unlucky failure could stop a healthy service. Now every result is weighed against what's normal for the old one.</li>
+          <li><strong>The app never writes to two databases.</strong> A crash between the two writes could leave them different. PostgreSQL's replication copies the changes in order instead. After the switch it sends them back too, so going back late loses nothing.</li>
+          <li><strong>The old service judges the new code.</strong> Ferry doesn't write the new version. It compares each answer and changed row with the old service, then plants small mistakes to see if the test requests notice them.</li>
         </ul>
         <dl class="facts">
-          <div><dt>My part</dt><dd>All of it. This is a solo project.</dd></div>
+          <div><dt>My part</dt><dd>This one's my own project. The sample services were rewritten with Claude Code, and Ferry checked the result.</dd></div>
+          <div><dt>Tools</dt><dd>Go, Rust, PostgreSQL, Docker, Kubernetes, Prometheus, Playwright and TLA+</dd></div>
+          <div><dt>Tests</dt><dd>167 Go tests, plus browser tests for the dashboard</dd></div>
+          <div><dt>Result</dt><dd>In a test under load, 31,121 requests went through a full move to Go and a new database. None failed, and no orders were lost.</dd></div>
+          <div><dt>Code</dt><dd>Code on request</dd></div>
         </dl>
       </div>
       <div class="project-visual">
         <section class="demo" id="migration-demo" aria-labelledby="migration-demo-title">
-          <h4 id="migration-demo-title">How it will work</h4>
+          <h4 id="migration-demo-title">Move a live service</h4>
+          <p>Go left to right, or roll back at any point. Then break the new version and shift traffic again.</p>
           <div class="controls" role="group" aria-label="Migration steps">
-            <button class="button" type="button" data-step="start">Start copy</button>
-            <button class="button" type="button" data-step="kill">Kill it midway</button>
-            <button class="button" type="button" data-step="resume">Resume</button>
-            <button class="button" type="button" data-step="switch">Switch over</button>
+            <button class="button" type="button" data-step="shift">Shift traffic</button>
+            <button class="button" type="button" data-step="copy">Copy the data</button>
+            <button class="button" type="button" data-step="switch">Switch database</button>
             <button class="button" type="button" data-step="rollback">Roll back</button>
+            <button class="switch in-panel" type="button" role="switch" data-broken aria-checked="false"><span class="switch-pad" aria-hidden="true"></span>Break the new version</button>
           </div>
           <p class="result" role="status" data-status></p>
           <div class="tables">
             <div class="table-side" data-side="old">
-              <h5>Old table</h5>
+              <h5>Old: Node.js</h5>
               <p class="reads" data-reads></p>
               <ol class="rows" data-rows aria-hidden="true"></ol>
               <p class="count" data-count></p>
             </div>
             <div class="table-side" data-side="new">
-              <h5>New table</h5>
+              <h5>New: Go</h5>
               <p class="reads" data-reads></p>
               <ol class="rows" data-rows aria-hidden="true"></ol>
               <p class="count" data-count></p>
             </div>
           </div>
-          <p class="note">Each box is a payment. A plus sign means it came in after the copy started. This is a simplified version of the plan, and nothing here is a result.</p>
+          <p class="note">Each box is an order in that side's database, and the frame shows which database is in use. A plus sign means it came in after the copy started. This is a simplified version. The real tool waits for enough evidence before each step.</p>
           <noscript><p>This demo needs JavaScript.</p></noscript>
         </section>
       </div>
@@ -362,9 +366,10 @@
     <p class="section-intro">Each tool, and where I used it. Pick a place to see only what I used there.</p>
     <div class="filters" role="group" aria-label="Show tools used in">
       <button type="button" data-filter="" aria-pressed="true">Everything</button>
+      <button type="button" data-filter="#dashcam-tester" aria-pressed="false">Dashcam Tester</button>
+      <button type="button" data-filter="#migration" aria-pressed="false">Zero-Downtime Migration</button>
       <button type="button" data-filter="#countersign" aria-pressed="false">Countersign</button>
       <button type="button" data-filter="#relieflink" aria-pressed="false">ReliefLink</button>
-      <button type="button" data-filter="#dashcam-tester" aria-pressed="false">Dashcam Tester</button>
       <button type="button" data-filter="#noviga" aria-pressed="false">Noviga</button>
       <button type="button" data-filter="#rapidise" aria-pressed="false">Rapidise</button>
     </div>
@@ -374,6 +379,7 @@
         <dl>
           <div><dt>Python</dt><dd><a href="#countersign">Countersign</a>, <a href="#dashcam-tester">Dashcam Tester</a></dd></div>
           <div><dt>TypeScript</dt><dd><a href="#countersign">Countersign</a>, <a href="#relieflink">ReliefLink</a></dd></div>
+          <div><dt>Go, Rust</dt><dd><a href="#migration">Zero-Downtime Migration</a></dd></div>
           <div><dt>C++</dt><dd>What I practise DSA in</dd></div>
         </dl>
       </div>
@@ -396,7 +402,7 @@
       <div>
         <h3>Data</h3>
         <dl>
-          <div><dt>PostgreSQL</dt><dd><a href="#countersign">Countersign</a>, <a href="#relieflink">ReliefLink</a></dd></div>
+          <div><dt>PostgreSQL</dt><dd><a href="#migration">Zero-Downtime Migration</a>, <a href="#countersign">Countersign</a>, <a href="#relieflink">ReliefLink</a></dd></div>
           <div><dt>SQLite</dt><dd><a href="#countersign">Countersign</a>, <a href="#dashcam-tester">Dashcam Tester</a></dd></div>
           <div><dt>SQLAlchemy</dt><dd><a href="#countersign">Countersign</a></dd></div>
           <div><dt>Drizzle</dt><dd><a href="#relieflink">ReliefLink</a></dd></div>
@@ -407,6 +413,7 @@
         <h3>Testing</h3>
         <dl>
           <div><dt>pytest</dt><dd><a href="#countersign">Countersign</a>, <a href="#dashcam-tester">Dashcam Tester</a></dd></div>
+          <div><dt>Playwright</dt><dd><a href="#migration">Zero-Downtime Migration</a></dd></div>
         </dl>
       </div>
       <div>
