@@ -94,6 +94,127 @@
   <div class="wrap">
     <h2 id="projects-title">Projects</h2>
 
+    <article class="project" id="dashcam-tester" aria-labelledby="dashcam-title">
+      <div class="project-text">
+        <h3 id="dashcam-title">Dashcam Tester</h3>
+        <p class="lead">A board tester that measures 240 parameters: 150 in ICT with the power off, then 90 in FCT with it on. It's only run in simulation so far.</p>
+        <ul class="decisions">
+          <li><strong>ICT has to pass before FCT starts.</strong> ICT (in-circuit test) checks the parts on the board. FCT (functional test) powers it up, and a bad board shouldn't get that far.</li>
+          <li><strong>A killed run keeps its results.</strong> If the program dies midway, every finished check is still saved and the run is marked <code>INTERRUPTED</code>.</li>
+          <li><strong>No reading is never a pass.</strong> If a check gets no valid reading, it's an error, so a dead sensor can't wave a board through.</li>
+        </ul>
+        <dl class="facts">
+          <div><dt>My part</dt><dd>This one's my own project.</dd></div>
+          <div><dt>Tools</dt><dd>Python, Flask, SQLite and pytest</dd></div>
+          <div><dt>Tests</dt><dd>212 automated tests</dd></div>
+          <div><dt>Code</dt><dd>Code on request</dd></div>
+        </dl>
+      </div>
+      <div class="project-visual">
+        <section class="demo" id="tester-demo" aria-labelledby="tester-demo-title">
+          <h4 id="tester-demo-title">Test a board</h4>
+          <fieldset class="units">
+            <legend>Choose a unit</legend>
+            <label><input type="radio" name="unit" value="good" checked> Good unit</label>
+            <label><input type="radio" name="unit" value="resistor"> Wrong resistor</label>
+            <label><input type="radio" name="unit" value="camera"> Blurry camera</label>
+            <label><input type="radio" name="unit" value="power"> Power cut</label>
+          </fieldset>
+          <div class="controls"><button class="button primary" type="button" data-run>Run test</button></div>
+          <p class="result" role="status" data-status></p>
+          <div class="stage">
+            <p class="stage-head"><strong>ICT, 150 checks</strong> <span data-count="ict"></span></p>
+            <div class="cells" data-cells="ict" aria-hidden="true"></div>
+          </div>
+          <div class="stage">
+            <p class="stage-head"><strong>FCT, 90 checks</strong> <span data-count="fct"></span></p>
+            <div class="cells" data-cells="fct" aria-hidden="true"></div>
+          </div>
+          <p class="note">This is a simplified version. The two failed readings are what my simulator gives for those faults, not from a real board.</p>
+          <noscript><p>This demo needs JavaScript.</p></noscript>
+        </section>
+      </div>
+      <div class="parameters">
+        <div>
+          <h4>ICT: 150 parameters</h4>
+          <p>In-circuit test, with the power off. Is every part there, right and soldered properly?</p>
+          <ul>
+            <li>Power rail shorts <b>18</b><span>Each supply to ground, and one supply to another</span></li>
+            <li>Signal shorts <b>20</b><span>Data lines such as USB, camera and SD card</span></li>
+            <li>Continuity <b>24</b><span>Pins and joins that must connect</span></li>
+            <li>Resistors <b>36</b></li>
+            <li>Capacitors <b>24</b></li>
+            <li>Inductors <b>8</b></li>
+            <li>Diodes and transistors <b>20</b></li>
+          </ul>
+        </div>
+        <div>
+          <h4>FCT: 90 parameters</h4>
+          <p>Functional test, with the power on. Does the finished board actually work?</p>
+          <ul>
+            <li>Power rails <b>20</b><span>Level and ripple of ten supplies</span></li>
+            <li>Cameras <b>16</b><span>Front and cabin: frame rate, brightness, sharpness, dead pixels, recording</span></li>
+            <li>LEDs <b>9</b><span>Red, blue and green: on, off and light seen</span></li>
+            <li>Buzzer and speaker <b>6</b><span>Pitch and loudness</span></li>
+            <li>Controller <b>6</b><span>Start-up, diagnostic mode and version</span></li>
+            <li>Identity <b>6</b><span>Serial number, IMEI, SIM and firmware</span></li>
+            <li>SD card <b>5</b><span>Cover, card, write, read and delete</span></li>
+            <li>Network <b>4</b><span>Band, data, signal and ping</span></li>
+            <li>Current and battery <b>4</b><span>Power-on peak, idle and backup battery</span></li>
+            <li>Inputs <b>3</b><span>Ignition on and off, panic button</span></li>
+            <li>Sleep and wake <b>3</b><span>Sleep current and waking up again</span></li>
+            <li>GPS <b>2</b><span>Fix and satellites</span></li>
+            <li>Clocks, sensors and RS485 <b>6</b><span>Clock accuracy, temperature, motion and serial link</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="migration" aria-labelledby="migration-title">
+      <div class="project-text">
+        <h3 id="migration-title">Zero-Downtime Migration</h3>
+        <p class="status-tag">In progress</p>
+        <p class="lead">A way to move a live payments table to a new design while payments keep coming in. I don't have code to show yet, so this is the plan.</p>
+        <ul class="decisions">
+          <li><strong>Write to both tables.</strong> Each new payment will be saved to the old and new tables in one transaction, so they can't drift apart.</li>
+          <li><strong>Copy in batches that can be killed.</strong> Old rows will be copied a batch at a time with the position saved, so a restart carries on from there.</li>
+          <li><strong>Check, switch, and be able to go back.</strong> Every row will be compared by hash. Then a database flag will switch reads, and flipping it back will undo the switch.</li>
+        </ul>
+        <dl class="facts">
+          <div><dt>My part</dt><dd>All of it. This is a solo project.</dd></div>
+        </dl>
+      </div>
+      <div class="project-visual">
+        <section class="demo" id="migration-demo" aria-labelledby="migration-demo-title">
+          <h4 id="migration-demo-title">How it will work</h4>
+          <div class="controls" role="group" aria-label="Migration steps">
+            <button class="button" type="button" data-step="start">Start copy</button>
+            <button class="button" type="button" data-step="kill">Kill it midway</button>
+            <button class="button" type="button" data-step="resume">Resume</button>
+            <button class="button" type="button" data-step="switch">Switch over</button>
+            <button class="button" type="button" data-step="rollback">Roll back</button>
+          </div>
+          <p class="result" role="status" data-status></p>
+          <div class="tables">
+            <div class="table-side" data-side="old">
+              <h5>Old table</h5>
+              <p class="reads" data-reads></p>
+              <ol class="rows" data-rows aria-hidden="true"></ol>
+              <p class="count" data-count></p>
+            </div>
+            <div class="table-side" data-side="new">
+              <h5>New table</h5>
+              <p class="reads" data-reads></p>
+              <ol class="rows" data-rows aria-hidden="true"></ol>
+              <p class="count" data-count></p>
+            </div>
+          </div>
+          <p class="note">Each box is a payment. A plus sign means it came in after the copy started. This is a simplified version of the plan, and nothing here is a result.</p>
+          <noscript><p>This demo needs JavaScript.</p></noscript>
+        </section>
+      </div>
+    </article>
+
     <article class="project" id="countersign" aria-labelledby="countersign-title">
       <div class="project-text">
         <h3 id="countersign-title">Countersign</h3>
@@ -177,127 +298,6 @@
         <p class="note">This is a simplified version. No payment is made.</p>
         <noscript><p>This demo needs JavaScript.</p></noscript>
       </section>
-      </div>
-    </article>
-
-    <article class="project" id="migration" aria-labelledby="migration-title">
-      <div class="project-text">
-        <h3 id="migration-title">Zero-Downtime Migration</h3>
-        <p class="status-tag">In progress</p>
-        <p class="lead">A way to move a live payments table to a new design while payments keep coming in. I don't have code to show yet, so this is the plan.</p>
-        <ul class="decisions">
-          <li><strong>Write to both tables.</strong> Each new payment will be saved to the old and new tables in one transaction, so they can't drift apart.</li>
-          <li><strong>Copy in batches that can be killed.</strong> Old rows will be copied a batch at a time with the position saved, so a restart carries on from there.</li>
-          <li><strong>Check, switch, and be able to go back.</strong> Every row will be compared by hash. Then a database flag will switch reads, and flipping it back will undo the switch.</li>
-        </ul>
-        <dl class="facts">
-          <div><dt>My part</dt><dd>All of it. This is a solo project.</dd></div>
-        </dl>
-      </div>
-      <div class="project-visual">
-        <section class="demo" id="migration-demo" aria-labelledby="migration-demo-title">
-          <h4 id="migration-demo-title">How it will work</h4>
-          <div class="controls" role="group" aria-label="Migration steps">
-            <button class="button" type="button" data-step="start">Start copy</button>
-            <button class="button" type="button" data-step="kill">Kill it midway</button>
-            <button class="button" type="button" data-step="resume">Resume</button>
-            <button class="button" type="button" data-step="switch">Switch over</button>
-            <button class="button" type="button" data-step="rollback">Roll back</button>
-          </div>
-          <p class="result" role="status" data-status></p>
-          <div class="tables">
-            <div class="table-side" data-side="old">
-              <h5>Old table</h5>
-              <p class="reads" data-reads></p>
-              <ol class="rows" data-rows aria-hidden="true"></ol>
-              <p class="count" data-count></p>
-            </div>
-            <div class="table-side" data-side="new">
-              <h5>New table</h5>
-              <p class="reads" data-reads></p>
-              <ol class="rows" data-rows aria-hidden="true"></ol>
-              <p class="count" data-count></p>
-            </div>
-          </div>
-          <p class="note">Each box is a payment. A plus sign means it came in after the copy started. This is a simplified version of the plan, and nothing here is a result.</p>
-          <noscript><p>This demo needs JavaScript.</p></noscript>
-        </section>
-      </div>
-    </article>
-
-    <article class="project" id="dashcam-tester" aria-labelledby="dashcam-title">
-      <div class="project-text">
-        <h3 id="dashcam-title">Dashcam Tester</h3>
-        <p class="lead">A board tester that measures 240 parameters: 150 in ICT with the power off, then 90 in FCT with it on. It's only run in simulation so far.</p>
-        <ul class="decisions">
-          <li><strong>ICT has to pass before FCT starts.</strong> ICT (in-circuit test) checks the parts on the board. FCT (functional test) powers it up, and a bad board shouldn't get that far.</li>
-          <li><strong>A killed run keeps its results.</strong> If the program dies midway, every finished check is still saved and the run is marked <code>INTERRUPTED</code>.</li>
-          <li><strong>No reading is never a pass.</strong> If a check gets no valid reading, it's an error, so a dead sensor can't wave a board through.</li>
-        </ul>
-        <dl class="facts">
-          <div><dt>My part</dt><dd>This one's my own project.</dd></div>
-          <div><dt>Tools</dt><dd>Python, Flask, SQLite and pytest</dd></div>
-          <div><dt>Tests</dt><dd>212 automated tests</dd></div>
-          <div><dt>Code</dt><dd>Code on request</dd></div>
-        </dl>
-      </div>
-      <div class="project-visual">
-        <section class="demo" id="tester-demo" aria-labelledby="tester-demo-title">
-          <h4 id="tester-demo-title">Test a board</h4>
-          <fieldset class="units">
-            <legend>Choose a unit</legend>
-            <label><input type="radio" name="unit" value="good" checked> Good unit</label>
-            <label><input type="radio" name="unit" value="resistor"> Wrong resistor</label>
-            <label><input type="radio" name="unit" value="camera"> Blurry camera</label>
-            <label><input type="radio" name="unit" value="power"> Power cut</label>
-          </fieldset>
-          <div class="controls"><button class="button primary" type="button" data-run>Run test</button></div>
-          <p class="result" role="status" data-status></p>
-          <div class="stage">
-            <p class="stage-head"><strong>ICT, 150 checks</strong> <span data-count="ict"></span></p>
-            <div class="cells" data-cells="ict" aria-hidden="true"></div>
-          </div>
-          <div class="stage">
-            <p class="stage-head"><strong>FCT, 90 checks</strong> <span data-count="fct"></span></p>
-            <div class="cells" data-cells="fct" aria-hidden="true"></div>
-          </div>
-          <p class="note">This is a simplified version. The two failed readings are what my simulator gives for those faults, not from a real board.</p>
-          <noscript><p>This demo needs JavaScript.</p></noscript>
-        </section>
-      </div>
-      <div class="parameters">
-        <div>
-          <h4>ICT: 150 parameters</h4>
-          <p>In-circuit test, with the power off. Is every part there, right and soldered properly?</p>
-          <ul>
-            <li>Power rail shorts <b>18</b><span>Each supply to ground, and one supply to another</span></li>
-            <li>Signal shorts <b>20</b><span>Data lines such as USB, camera and SD card</span></li>
-            <li>Continuity <b>24</b><span>Pins and joins that must connect</span></li>
-            <li>Resistors <b>36</b></li>
-            <li>Capacitors <b>24</b></li>
-            <li>Inductors <b>8</b></li>
-            <li>Diodes and transistors <b>20</b></li>
-          </ul>
-        </div>
-        <div>
-          <h4>FCT: 90 parameters</h4>
-          <p>Functional test, with the power on. Does the finished board actually work?</p>
-          <ul>
-            <li>Power rails <b>20</b><span>Level and ripple of ten supplies</span></li>
-            <li>Cameras <b>16</b><span>Front and cabin: frame rate, brightness, sharpness, dead pixels, recording</span></li>
-            <li>LEDs <b>9</b><span>Red, blue and green: on, off and light seen</span></li>
-            <li>Buzzer and speaker <b>6</b><span>Pitch and loudness</span></li>
-            <li>Controller <b>6</b><span>Start-up, diagnostic mode and version</span></li>
-            <li>Identity <b>6</b><span>Serial number, IMEI, SIM and firmware</span></li>
-            <li>SD card <b>5</b><span>Cover, card, write, read and delete</span></li>
-            <li>Network <b>4</b><span>Band, data, signal and ping</span></li>
-            <li>Current and battery <b>4</b><span>Power-on peak, idle and backup battery</span></li>
-            <li>Inputs <b>3</b><span>Ignition on and off, panic button</span></li>
-            <li>Sleep and wake <b>3</b><span>Sleep current and waking up again</span></li>
-            <li>GPS <b>2</b><span>Fix and satellites</span></li>
-            <li>Clocks, sensors and RS485 <b>6</b><span>Clock accuracy, temperature, motion and serial link</span></li>
-          </ul>
-        </div>
       </div>
     </article>
   </div>
